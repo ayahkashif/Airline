@@ -1,7 +1,8 @@
 from django.shortcuts import render
-from django.contrib.auth import login, logout, authenticate
-from django.http import HttpResponseRedirect
 from django.urls import reverse
+from django.http import HttpResponseRedirect
+from django.contrib.auth import authenticate, login, logout
+
 
 # Create your views here.
 def index(request):
@@ -19,12 +20,12 @@ def login_view(request):
             return HttpResponseRedirect(reverse("index"))
         else:
             return render(request, "users/login.html", {
-                "message":"Invalid Credentials."
+                "message": "Invalid credentials."
             })
     return render(request, "users/login.html")
 
 def logout_view(request):
     logout(request)
     return render(request, "users/login.html", {
-        "message":"Logged Out"
+        "message": "Logged Out."
     })
