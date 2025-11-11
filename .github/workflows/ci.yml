@@ -6,7 +6,11 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v2
-            - name: Run Django unit tests
-              run:
+
+            - name: Install dependencies
+              run: |
                 pip3 install --user django
+            
+            - name: Run Django unit tests
+              run: |
                 python3 manage.py test
